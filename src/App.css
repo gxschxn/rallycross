@@ -1,0 +1,540 @@
+/* src/App.css */
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Base surfaces вЂ” "roadbook paper" rather than a dark dashboard */
+  --paper: #f2f1ec;
+  --surface: #ffffff;
+  --surface-alt: #faf9f5;
+  --line: #e2dfd5;
+  --line-strong: #cac6b8;
+
+  /* Ink */
+  --ink: #191a1d;
+  --ink-soft: #5a5d63;
+  --ink-faint: #8b8d92;
+
+  /* Accents вЂ” pulled straight from the track's own palette */
+  --red: #d81e1e;
+  --red-dark: #ad1616;
+  --green: #1f9d55;
+  --green-dark: #167a41;
+  --amber: #e2960f;
+  --amber-dark: #b87708;
+  --yellow: #ffd93d;
+
+  --font-display: 'Barlow Condensed', 'Oswald', sans-serif;
+  --font-body: 'Inter', 'Segoe UI', Tahoma, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius: 10px;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 20px 60px;
+}
+
+/* ===== Header: reads like a stage timing board ===== */
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 18px 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--red);
+  border-radius: var(--radius);
+}
+
+.header-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.header-badge {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 0.03em;
+  background: var(--ink);
+  color: var(--surface);
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+.header-title h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 26px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ink);
+  line-height: 1.1;
+}
+
+.header-subtitle {
+  font-size: 13px;
+  color: var(--ink-faint);
+}
+
+.header-stats {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: 18px;
+  border-left: 1px solid var(--line);
+}
+
+.stat:first-child {
+  border-left: none;
+  padding-left: 0;
+}
+
+.stat-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+}
+
+.stat-value {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+/* Signature motif: a thin checkered strip, echoing the start/finish line on the track */
+.flag-divider {
+  height: 8px;
+  margin: 18px 0;
+  border-radius: 4px;
+  background-image:
+    repeating-conic-gradient(var(--ink) 0% 25%, transparent 0% 50%);
+  background-size: 16px 16px;
+  opacity: 0.85;
+}
+
+/* ===== Controls ===== */
+
+.controls {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.btn {
+  padding: 12px 32px;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 3px 4px 0 var(--ink);
+}
+
+.btn-start {
+  background: var(--green);
+  border-color: var(--green-dark);
+  color: #fff;
+}
+
+.btn-start:hover:not(:disabled) {
+  box-shadow: 3px 4px 0 var(--green-dark);
+}
+
+.btn-stop {
+  background: var(--red);
+  border-color: var(--red-dark);
+  color: #fff;
+}
+
+.btn-stop:hover:not(:disabled) {
+  box-shadow: 3px 4px 0 var(--red-dark);
+}
+
+.btn-reset {
+  background: var(--surface);
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.btn-reset:hover:not(:disabled) {
+  box-shadow: 3px 4px 0 var(--ink);
+}
+
+/* ===== Settings ===== */
+
+.settings {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  flex-wrap: wrap;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  padding: 14px 20px;
+  border-radius: var(--radius);
+  margin-bottom: 20px;
+}
+
+.setting-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.setting-group label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-faint);
+}
+
+.setting-group select {
+  padding: 7px 12px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.setting-group select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ===== Winner banner ===== */
+
+.winner-announce {
+  display: flex;
+  align-items: stretch;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 20px;
+  animation: winner-pop 0.4s ease;
+}
+
+.winner-flag-strip {
+  width: 18px;
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--ink),
+    var(--ink) 6px,
+    var(--surface) 6px,
+    var(--surface) 12px
+  );
+}
+
+.winner-content {
+  flex: 1;
+  padding: 18px 22px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 24px;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+
+.winner-content small {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+@keyframes winner-pop {
+  from { transform: scale(0.98); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* ===== Track panel ===== */
+
+.track-panel {
+  margin-bottom: 20px;
+}
+
+/* The racetrack SVG keeps its own asphalt/grass colors вЂ” this just frames it
+   as a light instrument panel, like a viewport set into the dashboard. */
+.race-track-oval {
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.02);
+}
+
+.race-track-oval svg {
+  width: 100%;
+  height: auto;
+  max-height: 450px;
+  border-radius: 12px;
+}
+
+.race-track-oval circle {
+  transition: cx 0.1s ease, cy 0.1s ease;
+}
+
+/* ===== Leaderboard ===== */
+
+.leaderboard {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.leaderboard h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 19px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin-bottom: 14px;
+  color: var(--ink);
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+table th {
+  background: var(--surface-alt);
+  color: var(--ink-faint);
+  padding: 10px;
+  text-align: left;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+table tr:hover td {
+  background: var(--surface-alt);
+}
+
+table tr.finished td {
+  background: rgba(31, 157, 85, 0.06);
+}
+
+.pos-cell {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.row-subtext {
+  font-size: 10.5px;
+  color: var(--ink-faint);
+}
+
+.time-cell {
+  font-family: var(--font-mono);
+}
+
+.progress-bar {
+  width: 80px;
+  height: 18px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  transition: width 0.3s;
+}
+
+/* РћС‚РґРµР»СЊРЅС‹Р№ СЃР»РѕР№ РЅР° РІСЃСЋ С€РёСЂРёРЅСѓ РїРѕР»РѕСЃРєРё вЂ” РЅРµ Р·Р°РІРёСЃРёС‚ РѕС‚ С€РёСЂРёРЅС‹ Р·Р°Р»РёРІРєРё,
+   РїРѕСЌС‚РѕРјСѓ С†РёС„СЂС‹ РІРёРґРЅРѕ РґР°Р¶Рµ РїСЂРё 3-5%, Р° РЅРµ С‚РѕР»СЊРєРѕ РєРѕРіРґР° Р±Р°СЂ РїРѕС‡С‚Рё РїРѕР»РѕРЅ. */
+.progress-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--ink);
+  text-shadow:
+    -1px -1px 0 #fff, 1px -1px 0 #fff,
+    -1px 1px 0 #fff, 1px 1px 0 #fff;
+  pointer-events: none;
+}
+
+.status-cell {
+  font-size: 18px;
+  text-align: center;
+}
+
+.damage-label {
+  display: block;
+  font-size: 8px;
+  color: var(--red-dark);
+  background: rgba(216, 30, 30, 0.1);
+  padding: 2px 5px;
+  border-radius: 3px;
+  margin-top: 2px;
+  font-weight: 600;
+}
+
+/* ===== Event log ===== */
+
+.event-log {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.event-log h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 17px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin-bottom: 12px;
+  color: var(--ink);
+}
+
+.event-list {
+  max-height: 220px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.event-empty {
+  color: var(--ink-faint);
+  text-align: center;
+  padding: 20px;
+}
+
+.event-item {
+  display: flex;
+  gap: 12px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  background: var(--surface-alt);
+}
+
+.event-time {
+  font-family: var(--font-mono);
+  color: var(--ink-faint);
+  min-width: 52px;
+}
+
+.event-message {
+  color: var(--ink);
+}
+
+.event-info { border-left: 3px solid #3a8ee6; }
+.event-warning { border-left: 3px solid var(--amber); }
+.event-error { border-left: 3px solid var(--red); }
+.event-success { border-left: 3px solid var(--green); }
+.event-low { border-left: 3px solid #3a8ee6; }
+.event-medium { border-left: 3px solid var(--amber); }
+.event-high { border-left: 3px solid #d8641e; }
+.event-critical {
+  border-left: 3px solid var(--red);
+  background: rgba(216, 30, 30, 0.07);
+}
+
+/* ===== Responsive ===== */
+
+@media (max-width: 768px) {
+  .app-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .race-track-oval {
+    padding: 10px;
+  }
+
+  .race-track-oval svg {
+    max-height: 300px;
+  }
+
+  .controls {
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    flex: 1 1 30%;
+    padding: 12px 16px;
+  }
+}
